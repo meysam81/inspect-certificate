@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/ecdsa"
 	"crypto/rsa"
 	"crypto/tls"
@@ -163,10 +164,14 @@ func printPublicKeyInfo(cert *x509.Certificate) {
 	case *ecdsa.PublicKey:
 		fmt.Printf("            Public Key Algorithm: ECDSA\n")
 		fmt.Printf("                Public-Key: (%d bit)\n", pub.Curve.Params().BitSize)
-		fmt.Println("                X:")
-		printHexBlock(pub.X.Bytes(), 20)
-		fmt.Println("                Y:")
-		printHexBlock(pub.Y.Bytes(), 20)
+		if x, y, err := ecdsaXY(pub); err != nil {
+			fmt.Fprintf(os.Stderr, "Error reading ECDSA public key: %v\n", err)
+		} else {
+			fmt.Println("                X:")
+			printHexBlock(x, 20)
+			fmt.Println("                Y:")
+			printHexBlock(y, 20)
+		}
 		fmt.Printf("                Curve: %s\n", pub.Curve.Params().Name)
 	case *rsa.PublicKey:
 		fmt.Printf("            Public Key Algorithm: RSA\n")
@@ -177,6 +182,17 @@ func printPublicKeyInfo(cert *x509.Certificate) {
 	default:
 		fmt.Printf("            Public Key Algorithm: Unknown\n")
 	}
+}
+
+// ecdsaXY returns the affine coordinates as minimal big-endian bytes, the
+// form big.Int.Bytes gave when the key still exposed X and Y.
+func ecdsaXY(pub *ecdsa.PublicKey) (x, y []byte, err error) {
+	raw, err := pub.Bytes() // 0x04 || X || Y, both coordinates full width
+	if err != nil {
+		return nil, nil, err
+	}
+	half := (len(raw) - 1) / 2
+	return bytes.TrimLeft(raw[1:1+half], "\x00"), bytes.TrimLeft(raw[1+half:], "\x00"), nil
 }
 
 func printHexBlock(data []byte, indent int) {
