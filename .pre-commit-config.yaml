@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/oxc-project/mirrors-oxlint
-    rev: 5444d6dc9c5609607db6d4ff010d0f0577f2d443 # frozen: v1.36.0
+    rev: 8f952d8d1d0fd09754f0c65016fecfaa4ed9d132 # frozen: v1.97.0
     hooks:
       - id: oxlint
         verbose: false
@@ -61,12 +61,12 @@ repos:
             renovate.json
           )$
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
-    rev: e46582c71e18e81b19f77b5c754a6816bdd6c3f5 # frozen: v9.23.0
+    rev: 1f1ac45c93d1c2ce36b71330252c489a5f4f2724 # frozen: v9.27.0
     hooks:
       - id: commitlint
         language: node
         stages: [commit-msg]
-        additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
+        additional_dependencies: ["@commitlint/config-conventional@21.3.0"]
   - repo: https://github.com/dnephin/pre-commit-golang
     rev: fb24a639f7c938759fe56eeebbb7713b69d60494 # frozen: v0.5.1
     hooks:
@@ -84,11 +84,11 @@ repos:
       # - id: go-build
       - id: go-mod-tidy
   - repo: https://github.com/rhysd/actionlint
-    rev: 0933c147c9d6587653d45fdcb4c497c57a65f9af # frozen: v1.7.10
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
     hooks:
       - id: actionlint
   - repo: https://github.com/reteps/dockerfmt
-    rev: 21be1f69cec5e77953bdb40a2f1d95de0eeb56ac # frozen: v0.3.9
+    rev: d096f3231fc6eadc7009f63ee6cdc913b626e9ad # frozen: v0.6.0
     hooks:
       - id: dockerfmt
         args:
